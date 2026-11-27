@@ -32,7 +32,7 @@ function update(dt){if(!running)return;const accel=held.has(binds.accelerate),br
  if(!onRoad(car.x,car.y)){car.v*=Math.pow(.94,dt*60);car.x-=Math.cos(car.a)*car.v*dt*.3;car.y-=Math.sin(car.a)*car.v*dt*.3;}
  // Track progress: count crossing the start line in the correct direction.
  const angle=Math.atan2((car.y-track.cy)/track.ry,(car.x-track.cx)/track.rx);const p=(angle+Math.PI*2)%(Math.PI*2);
- if(checkpoint>5.7&&p<.15&&car.v>40){lap++;if(lap>3){running=false;finished=true;document.querySelector('#result').textContent='Time: '+formatTime(elapsed);finish.classList.remove('hidden')}lapEl.textContent='LAP '+Math.min(lap,3)+' / 3';}
+ if(checkpoint<.2&&p>4.6&&car.v>40){lap++;if(lap>3){running=false;finished=true;document.querySelector('#result').textContent='Time: '+formatTime(elapsed);finish.classList.remove('hidden')}lapEl.textContent='LAP '+Math.min(lap,3)+' / 3';}
  checkpoint=p;
  elapsed+=dt;speedEl.textContent=Math.round(Math.abs(car.v)*.42)+' km/h';timerEl.textContent=formatTime(elapsed);
 }
